@@ -3,8 +3,16 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <link rel="icon" type="image/png" sizes="32x32" href="pixel-32.png" />
-    <link rel="apple-touch-icon" href="pixel-180.png" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAB30lEQVR4XrVWPUsDQRCdGFGiKCcEUqQM2IiFrRJIKq1SJP4AjZVFsLCys7OyCBZWfvwAtbDSyoBoFxKQNMKVKQ5SBEGDwqHEOTab3dnZ9cDHEe4ue+/Nezt7e4m5hQz8JyZdyHM3e+Qwv1y3Pp7gHZioZfAyRgFB/b1zypSZONvFf00ytACy89QyUIbUmNCr02PJpj35MBki81QdOCaTTUcy3V4f9UxZjTkgSxC1y4V3e308rAHY25RkccfIAVl+PMhUdgcCjctDAChsDX/xXFwyiASY8gUXQrlkOgq7lmhTGVY66wB7RJiJXL5+h0G0DvSI7r7mAWA6leKe/sXnYAAAG1NvykiMyO7Ay1fXlnIA8NTx+4/nAMSdOA5ahQMAQEYeXr4KACuNI9KBZZIVdJptm5wKo4BeEQNmcCTgsjchHE0IwtHblFxrD0n7jl0MA92cEBh1kV+uM+v5+uRWYanUSqbQ5DwsbVoMAzRRqZVe718E4+L6Mp6T5cswbjgyTEHx4SDULiJnuxgGytx2mm0X9uFOR3626JNxFYRK4puZJLmyFNDrgPTB42+fLYjUzKwgfT7eVgRW9y/EncHHu0me6CKZ1xHiEV3J9V0k1wugXjIYm+QYtZOQfbg6iI0f8Le1MF8Kd+kAAAAASUVORK5CYII="
+    />
+    <link
+      rel="apple-touch-icon"
+      href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAEOUlEQVR4Xu3cO6scZRwH4D1GlGNQIggHsQzYBCFipwix0spC8wG8VIJiYWVnZ2UhClZePoBaWGllQLQTA5ImkFIkYBEEPSiE2IYZZ2d+77v7zszyPPWe2cscfv/LzuzRgw+fbOD/3ONjYYh/DvxzkJMcSA5y9+Z/slznv357CS/uxksfLuFl1FNWUFbISQ4kB7mjtazPF9Js7sRaOlZlBWWFnORAcpCTHAxayrRSMIzcef2TVZzYo0/fSF/nQsYZyYGeg5zkQHKQkxwsbFqZMpusZRipN2WcmWV+kRzoOchJDiQHuUZXn0/pQOs99si5+oN0/PbHrZ0fs0DnA2zTnyorKCvkJAeSg5zkYNBeLvYpmE3WsiwvGIgK5p0pC/WOfcwvkgM9BznJgeQgt5v1eUEHWq9Nb9hR0F220T8F9S2qsoKyQk5yIDnISQ4G7WZamcViB4eDITnQc5CTHEgOcpKDnU4rs3yTQqr+bgbJgZ6DnORAcpBb8fq8wJUv3tv+V5deGXnA6BH6Ro+5WMoKygo5yYHkICc5GDQ+rSx2WV4wOIzaxzEXouDeBcmBnoOc5EBykJMcVEwrC7HeOaL/ytfybYvkQM9BTnIgOciNr88Xq76tm9LktnmWZVJWUFbISQ4kBznJwaDxH8Zvc7HPt/8+tP0s3X98fDCn8Z/T0+3v5YX7/mzwZkd/qFRyoOcgJzmQHORWvD4/9+xrnff7zIXz2z+BH6/duPsBt374bPvjN5vus4w+xWZT8izLpKygrJCTHEgOcpKDQUtZn/9y6d3tZ2nKZLEW/Tmr48kr7zd4L9bnlFNW0JCSkxxIDnIr/m6l3rWfr3YOcuGpi/WHPRjKCsoKOcmB5CC3lIa0vzAeXagfjDbL8gLKCsoKOcmB5CAnORg0Pq30Lwlpc/fsLA54oT56aU+f5EDPQU5yIDnISQ4Gjd+a0DfLtPL9mZODOY3P3b7Z/r2YVtglZQUNKTnJwaDx9XnfWhbqX330TYMz//JbLzZ4lgIFHWiH5EDPQU5yIDnISQ52Oq3Mor9yHl2o9+eI69/9WvniH3/+ifQIsyzLd0JyoOcgJzmQHORKrucYNcsFH5vNeIvaxiwdaP2yvE9ZQVkhJzmQHOQkB4P2Mq30zTK/fHz1984rqf8lyf7NtG9efLT9/9c+ZhPTCgFlBQ0pOcmB5CDXaFrpaDO8fHnzdv6BxC6fnIn/JtdmPOlQVlBWyEkOJAe5kntl663lbtu5zNJ+9ikrKCvkJAeSg5zkYNA86/Mpjh84O+VhW/z0wauVR5ji6Xc+n/KwLU7//qvyCHsiOdBzkJMcSA5ykoNBjb5bqR89DljBh9NmwJEc6DnISQ4kB7lG6/OCnmsf6hfq9cvyndCQMjM9B3oOcpIDyUFuN9PKQoYR7lY/0SgrKCvkJAeSg5zkQHKQkxxIDnKSA8lB7j+wwMCQwM2OdgAAAABJRU5ErkJggg=="
+    />
     <title>Leandro — Portfólio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
