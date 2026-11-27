@@ -1,7 +1,6 @@
 const $ = (s, r = document) => r.querySelector(s),
   $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-/* ---------- dados ---------- */
 const SERVICES = [
   [
     "Desenvolvimento Mobile com Flutter",
@@ -60,7 +59,6 @@ const SERVICES = [
     "Experiência em entregar soluções completas sob pressão de tempo, em equipe e individualmente.",
   ],
 ];
-// [título, subtítulo, descrição, arte, repositório, demo (opcional), tecnologias]
 const GH = "https://github.com/leandrosaltorato/";
 const PROJECTS = [
   [
@@ -118,25 +116,6 @@ const PROJECTS = [
     ["HTML", "CSS", "JavaScript", "Vercel"],
   ],
 ];
-const CMPS = [
-  ["Switch", "on / off", "#6a3df0"],
-  ["Magnet", "magnético", "#d86aa0"],
-  ["Counter", "contador", "#2f8f7a"],
-  ["Range", "slider", "#4a6ad8"],
-  ["Tabs", "abas", "#22a58a"],
-  ["Toast", "aviso", "#9a8f6a"],
-];
-// componentes reais (HTML, CSS e JS puros) que rodam dentro dos cards
-const DEMOS = [
-  `<button class="sw" role="switch" aria-checked="false" aria-label="Alternar"></button><p class="lb">Desligado</p>`,
-  `<button class="mag">Passe o mouse</button>`,
-  `<div class="ctr"><button aria-label="Diminuir">−</button><output>0</output><button aria-label="Aumentar">+</button></div>`,
-  `<output class="val">50</output><input class="rng" type="range" min="0" max="100" value="50" aria-label="Valor" />`,
-  `<div class="tabs"><i></i><button>Sobre</button><button>Stack</button><button>Contato</button></div><p class="lb tp"></p>`,
-  `<button class="pill light tbtn">Disparar aviso</button><div class="toasts"></div>`,
-];
-
-/* ---------- render ---------- */
 $("#acc").innerHTML = SERVICES.map(
   (s, i) =>
     `<li><div class="row"><span>0${i + 1}</span><b>${s[0].toUpperCase()}</b><i>↘</i></div><div class="body"><ul>${s[1].map((x) => `<li>${x}</li>`).join("")}</ul><div>${s[2]}<br><a>VER PROJETOS ↘</a></div></div></li>`,
@@ -164,115 +143,6 @@ $("#projects").innerHTML = PROJECTS.map((p, i) => {
     tags = p[6].map((t) => `<li>${t}</li>`).join("");
   return `<article class="pj"><div class="shot rv">${art}</div><div class="meta rv"><small>0${i + 1}</small><h3>${p[0]}<br>${p[1]}</h3><p>${p[2]}</p><ul class="tags">${tags}</ul><div class="btns">${demo}<a class="pill${demo ? "" : " light"}" href="${p[4]}" ${ext}>Código no GitHub ⌥</a></div></div></article>`;
 }).join("");
-
-$("#shelf").innerHTML = CMPS.map(
-  (c, i) =>
-    `<div class="cmp" style="--c:${c[2]}55"><div class="art"><div class="demo">${DEMOS[i]}</div></div><div><h4>${c[0]}<span>${c[1]}</span></h4><small>HTML · CSS · JS</small></div></div>`,
-).join("");
-
-/* ---------- comportamento dos componentes ---------- */
-(() => {
-  const card = (i) => $$(".cmp")[i];
-  // 1) Switch
-  {
-    const c = card(0),
-      b = $(".sw", c),
-      t = $(".lb", c);
-    b.onclick = () => {
-      const on = b.getAttribute("aria-checked") !== "true";
-      b.setAttribute("aria-checked", on);
-      t.textContent = on ? "Ligado" : "Desligado";
-    };
-  }
-  // 2) Botão magnético: acompanha o mouse dentro do card
-  {
-    const d = $(".demo", card(1)),
-      b = $(".mag", d);
-    d.addEventListener("mousemove", (e) => {
-      const r = d.getBoundingClientRect(),
-        x = (e.clientX - (r.left + r.width / 2)) * 0.3,
-        y = (e.clientY - (r.top + r.height / 2)) * 0.3;
-      b.style.transform = `translate(${x}px,${y}px)`;
-    });
-    d.addEventListener("mouseleave", () => (b.style.transform = ""));
-  }
-  // 3) Contador
-  {
-    const c = card(2),
-      o = $("output", c);
-    let n = 0;
-    $$("button", c).forEach(
-      (b, k) =>
-        (b.onclick = () => {
-          n += k ? 1 : -1;
-          o.textContent = n;
-          o.animate(
-            [
-              { transform: `translateY(${k ? 14 : -14}px)`, opacity: 0.2 },
-              { transform: "none", opacity: 1 },
-            ],
-            { duration: 220, easing: "ease-out" },
-          );
-        }),
-    );
-  }
-  // 4) Slider com valor ao vivo
-  {
-    const c = card(3),
-      r = $(".rng", c),
-      o = $(".val", c),
-      up = () => {
-        o.textContent = r.value;
-        r.style.setProperty("--p", r.value + "%");
-      };
-    r.oninput = up;
-    up();
-  }
-  // 5) Abas com indicador deslizante
-  {
-    const c = card(4),
-      tabs = $$(".tabs button", c),
-      ind = $(".tabs i", c),
-      p = $(".tp", c),
-      txt = [
-        "Dev júnior em JavaScript, React e Flutter.",
-        "React, Node.js, Flutter, Vite, Express, Prisma e MySQL.",
-        "Me chame pelo LinkedIn ou por e-mail.",
-      ];
-    let cur = 0;
-    const go = (k) => {
-      cur = k;
-      tabs.forEach((t, j) => t.classList.toggle("on", j === k));
-      ind.style.width = tabs[k].offsetWidth + "px";
-      ind.style.transform = `translateX(${tabs[k].offsetLeft}px)`;
-      p.textContent = txt[k];
-    };
-    tabs.forEach((t, k) => (t.onclick = () => go(k)));
-    go(0);
-    document.fonts?.ready.then(() => go(cur));
-    addEventListener("resize", () => go(cur));
-  }
-  // 6) Toast empilhável
-  {
-    const c = card(5),
-      box = $(".toasts", c),
-      msgs = [
-        "Salvo com sucesso ✓",
-        "Mensagem enviada ✓",
-        "Deploy concluído ✓",
-      ];
-    let k = 0;
-    $(".tbtn", c).onclick = () => {
-      const t = document.createElement("div");
-      t.className = "toast";
-      t.textContent = msgs[k++ % msgs.length];
-      box.append(t);
-      if (box.children.length > 3) box.firstElementChild.remove();
-      setTimeout(() => t.classList.add("bye"), 1800);
-      setTimeout(() => t.remove(), 2200);
-    };
-  }
-})();
 
 /* ---------- intro: ponto → nome → PORTFOLIO ---------- */
 const INTRO_NAME = "LEANDRO", // troque aqui o nome que aparece na abertura
@@ -523,17 +393,6 @@ function onScroll() {
     if (s.offsetTop - innerHeight * 0.4 <= y) k = i;
   });
   links.forEach((a, i) => a.classList.toggle("on", i === k));
-  // prateleira horizontal
-  const w = $("#shelfWrap"),
-    r = w.getBoundingClientRect(),
-    p = Math.min(1, Math.max(0, -r.top / (w.offsetHeight - innerHeight)));
-  const sh = $("#shelf"),
-    max = sh.scrollWidth - sh.parentElement.clientWidth;
-  sh.style.transform = `translateX(${-Math.max(0, max) * p}px)`;
-  const n = Math.min(CMPS.length - 1, Math.round(p * (CMPS.length - 1)));
-  $$(".cmp").forEach((c, i) => c.classList.toggle("act", Math.abs(i - n) <= 1));
-  $("#shelfBar").style.width = p * 100 + "%";
-  $("#shelfCnt").textContent = `${n + 1} / ${CMPS.length}`;
 }
 addEventListener("scroll", onScroll, { passive: true });
 addEventListener("resize", onScroll);
@@ -814,9 +673,10 @@ const portrait = (() => {
     ctx.roundRect(px - 45, H - 24, 90, 9, 5);
     ctx.fill();
   }
+  const SPEED = 0.6; // velocidade da bola: menor = mais lenta
   function step() {
-    ball.x += ball.vx;
-    ball.y += ball.vy;
+    ball.x += ball.vx * SPEED;
+    ball.y += ball.vy * SPEED;
     if (ball.x < 6 || ball.x > W - 6) ball.vx *= -1;
     if (ball.y < 6) ball.vy *= -1;
     if (
